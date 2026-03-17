@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚礼请柬 - 王益 & 伴侣</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #f6d365 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+        }
+        .header::after {
+            content: '💕';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            background: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .header h1 { font-size: 26px; margin-bottom: 8px; font-weight: 600; }
+        .header .date { font-size: 18px; opacity: 0.95; margin-top: 10px; }
+        .content { padding: 40px 24px 30px; }
+        .intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255,107,107,0.1);
+        }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,107,0.3); }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            margin-top: 10px;
+        }
+        .success {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 50px;
+            color: white;
+            animation: pop 0.5s ease;
+        }
+        @keyframes pop {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .success h2 { color: #333; font-size: 22px; margin-bottom: 8px; }
+        .success p { color: #888; font-size: 14px; margin-bottom: 20px; }
+        .result-box {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .result-box.show { display: block; }
+        .result-box p { margin: 8px 0; color: #333; }
+        .result-box span { color: #ff6b6b; font-weight: 600; }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>王益 & 伴侣</h1>
+            <p>诚邀您参加我们的婚礼</p>
+            <p class="date">📅 2026年5月1日</p>
+        </div>
+        <div class="content" id="formContent">
+            <p class="intro">感谢您抽出宝贵时间参加我们的婚礼，请填写以下信息以便我们更好地安排</p>
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label>✨ 您的姓名</label>
+                    <input type="text" name="name" required placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label>📅 到达日期</label>
+                    <input type="text" name="date" required placeholder="例如：5月1日中午">
+                </div>
+                <div class="form-group">
+                    <label>👥 参加人数</label>
+                    <input type="number" name="count" required placeholder="请输入参加人数" min="1" value="1">
+                </div>
+                <button type="submit" class="btn" id="submitBtn">💌 提交回复</button>
+            </form>
+        </div>
+        <div class="success" id="successMsg">
+            <div class="success-icon">✓</div>
+            <h2>感谢您的祝福！</h2>
+            <p>请点击下方按钮回复我们</p>
+            
+            <div class="result-box" id="resultBox">
+                <p>姓名：<span id="rName"></span></p>
+                <p>日期：<span id="rDate"></span></p>
+                <p>人数：<span id="rCount"></span></p>
+            </div>
+            
+            <button class="btn" id="copyBtn" onclick="sendToWangyi()">📱 点击回复主持人</button>
+            <button class="btn btn-secondary" onclick="copyResult()">📋 复制信息</button>
+        </div>
+        <div class="footer">
+            © 2026 婚礼筹备组
+        </div>
+    </div>
+
+    <script>
+    let formData = {};
+    
+    const form = document.getElementById('rsvpForm');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = '提交中...';
+        
+        const fd = new FormData(form);
+        formData = {
+            name: fd.get('name'),
+            date: fd.get('date'),
+            count: fd.get('count')
+        };
+        
+        await new Promise(r => setTimeout(r, 500));
+        
+        document.getElementById('formContent').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('resultBox').classList.add('show');
+        document.getElementById('rName').textContent = formData.name;
+        document.getElementById('rDate').textContent = formData.date;
+        document.getElementById('rCount').textContent = formData.count + '人';
+    });
+    
+    function getResultText() {
+        return `婚礼回复\n姓名：${formData.name}\n到达日期：${formData.date}\n参加人数：${formData.count}人`;
+    }
+    
+    function sendToWangyi() {
+        // 复制到剪贴板并提示
+        const text = getResultText();
+        navigator.clipboard.writeText(text).then(() => {
+            alert('信息已复制！请打开飞书发送给王益');
+            // 尝试打开飞书
+            window.location.href = 'https://www.feishu.cn/messages';
+        }).catch(() => {
+            alert('复制失败，请手动复制下方信息发给王益');
+        });
+    }
+    
+    function copyResult() {
+        const text = getResultText();
+        navigator.clipboard.writeText(text).then(() => {
+            alert('信息已复制！');
+        }).catch(() => {
+            alert('请手动复制');
+        });
+    }
+    </script>
+</body>
+</html>
